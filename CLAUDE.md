@@ -26,6 +26,13 @@ different point, so one release's changes kept going missing from the next
 3. Never publish a release from any other branch. The workflow only runs
    for `main` and `v*` tags, so a manual run on another branch is skipped.
 
+## Cut-off handoff rule (Tj, 2026-12-20, permanent)
+
+Any session can be cut off by a usage limit at any moment, and the next session may be a different Claude account that has nothing but this GitHub repo. So:
+- **Before any work:** read `CLAUDE.md` and `HANDOFF.md`, then what they point to (`CHECKPOINT.md`, `TASKS.md`).
+- **During work:** commit and push after every finished step, never only at the end: `bash tools/ckpt.sh "did" "next"`. While a change is not yet validated, push only your session branch (`git push origin HEAD`): `ckpt.sh` also fast-forwards `main`, and every push to `main` builds and publishes a release (a docs-only push to `main` carries `[skip ci]`). Work that is not pushed does not exist for the next account.
+- **Keep the handoff current at every push:** `HANDOFF.md` (the entry point) and `CHECKPOINT.md` (the card `ckpt.sh` rewrites) must together always say what is done, what is in progress, the exact next step, the files touched (name them in ckpt's "did" text) and how to resume (branch and commands). If something in `HANDOFF.md` is no longer true, fix it in the same push.
+
 ## Low-end device rules (the owner's phone: Android 10 Go, MediaTek MT8168, 2 GB RAM)
 
 - **The page stays ES5.** An old System WebView refuses the whole script on one newer token (blank app).
