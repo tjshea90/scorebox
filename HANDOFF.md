@@ -7,6 +7,8 @@ This file does not repeat the live state, because a hand-written copy goes stale
 
 ## Where things stand (2026-12-20)
 - **Done:** checkpoint 55 (each team keeps its own score and odds) is on `main` (commit `d2a8e57`) and released as v3.0.48 (2026-11-27).
+- **Speed profile (Tj asked 2026-12-22 for all his apps):** measured, no difference (the app's own compiled code is 14 KB; the
+  pages run in the WebView), so nothing was built.
 - **In progress / next:** see `CHECKPOINT.md` "Remaining".
 
 ## How to resume
