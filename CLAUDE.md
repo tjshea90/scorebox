@@ -62,6 +62,10 @@ Added on top of every other rule in this file; it changes and removes none of th
 
 **5. Big Java jobs** (Tj, 2026-12-20): for a large job in Java code (many files, or a big round of changes), install the Java language server (jdtls) at the start of the session, so that the jdtls-lsp plugin catches errors while editing. Small jobs skip it, because the GitHub Actions build still catches compile errors.
 
+**6. Review findings** (Tj, 2026-12-12): "Do not assume correctness". Check every finding in the code before you fix it.
+
+**A new repository** gets all of these rules in its `CLAUDE.md`, and a `HANDOFF.md`, with its first commit.
+
 ## Low-end device rules (the owner's phone: Android 10 Go, MediaTek MT8168, 2 GB RAM)
 
 - **The page stays ES5.** An old System WebView refuses the whole script on one newer token (blank app).
@@ -82,6 +86,8 @@ Added on top of every other rule in this file; it changes and removes none of th
 ## Standing instruction: build and deliver an APK after every update
 
 This holds for every session, not just the one that added it.
+
+**Release check first, every time (Tj, 2026-12-26; rule 3 of "Standing rules for all work" in `CLAUDE.md`):** before the push to `main`, which builds and publishes the release, compare with the last released version. Nothing that worked may be broken, slower or gone, and no more battery, CPU or RAM than needed (look for battery leaks and races). Write what was tested, and what was not, into the handoff.
 
 `.github/workflows/build-release.yml` ("Build and release APK") builds a
 **signed release APK** (same persistent key every time, so installing over
